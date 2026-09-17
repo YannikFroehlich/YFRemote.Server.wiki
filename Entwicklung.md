@@ -1,7 +1,10 @@
-YFRemote besteht aus zwei öffentlichen Repositories:
+YFRemote liegt vollständig im Repository
+[`YFRemote.Server`](https://github.com/YannikFroehlich/YFRemote.Server):
 
-- [`YFRemote.Client`](https://github.com/YannikFroehlich/YFRemote.Client): Angular-Oberfläche
-- [`YFRemote.Server`](https://github.com/YannikFroehlich/YFRemote.Server): .NET-Server, Tray-App, Installer und Updates
+- `client/`: Angular-Oberfläche
+- Repository-Wurzel: .NET-Server, Tray-App, Installer und Updates
+
+Alle folgenden Befehle gehen von der Repository-Wurzel aus.
 
 ### Entwicklungsumgebung
 
@@ -22,7 +25,7 @@ deaktiviert, weil sie nur aus einer installierten Version angewendet werden kön
 Client testen und bauen:
 
 ```powershell
-cd ..\..\client\YFRemote.Client
+cd client
 npm ci
 npm test -- --watch=false
 npm run build
@@ -31,11 +34,14 @@ npm run build
 Client in den Server integrieren und Windows-Build erstellen:
 
 ```powershell
-cd ..\..\server\YFRemote.Server
+cd ..
 New-Item -ItemType Directory -Path wwwroot -Force | Out-Null
-Copy-Item ..\..\client\YFRemote.Client\dist\YFRemote.Client\browser\* wwwroot -Recurse -Force
+Copy-Item client\dist\YFRemote.Client\browser\* wwwroot -Recurse -Force
 dotnet publish -c Release -r win-x64 --self-contained true -o publish
 ```
+
+`wwwroot` ist gitignored und enthält nur den kopierten Client-Build; `dotnet build`
+baut den Client nicht mit.
 
 Die Standardbindung steht in `appsettings.json`:
 

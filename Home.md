@@ -14,7 +14,10 @@ bereit.
 - [Entwicklung](Entwicklung) — Entwicklungsumgebung, Architektur, Endpunkte
 - [Release-Prozess](Release-Prozess) — wie neue Versionen veröffentlicht werden
 
-## Repositories
+## Repository
 
-- [`YFRemote.Client`](https://github.com/YannikFroehlich/YFRemote.Client) — Angular-Oberfläche
-- [`YFRemote.Server`](https://github.com/YannikFroehlich/YFRemote.Server) — .NET-Server, Tray-App, Installer und Updates
+Der gesamte Quellcode liegt in
+[`YFRemote.Server`](https://github.com/YannikFroehlich/YFRemote.Server):
+
+- `client/` — Angular-Oberfläche
+- Repository-Wurzel — .NET-Server, Tray-App, Installer und Updates
