@@ -1,3 +1,6 @@
+Diese Seite beschreibt die Windows-Installation; für Linux siehe den Abschnitt
+[Linux (Beta)](#linux-beta) unten.
+
 ### Voraussetzungen
 
 - Windows 10 oder Windows 11 (64 Bit)
@@ -54,6 +57,30 @@ YFRemote kann über Windows deinstalliert werden:
 ```text
 Einstellungen > Apps > Installierte Apps > YFRemote > Deinstallieren
 ```
+
+### Linux (Beta)
+
+Für Linux gibt es ebenfalls einen Server, aktuell im Beta-Kanal für `x86_64`
+und `arm64`. Im [aktuellen GitHub Release](https://github.com/YannikFroehlich/YFRemote.Server/releases/latest)
+liegt er als `YFRemote-linux-x64-beta.AppImage` beziehungsweise
+`YFRemote-linux-arm64-beta.AppImage`:
+
+```bash
+chmod +x YFRemote-linux-x64-beta.AppImage
+./YFRemote-linux-x64-beta.AppImage
+```
+
+Es gibt kein Tray-Symbol; die Kopplungs-PIN erscheint stattdessen beim Start
+auf der Konsole (oder unter `journalctl --user -u yfremote`, sofern als
+systemd-Dienst eingerichtet — Vorlage dafür: `packaging/linux/yfremote.service`
+im Repository). Das Kernelmodul `uinput` muss geladen sein
+(`sudo modprobe uinput`), und der ausführende Benutzer braucht Zugriff auf
+`/dev/uinput` über eine udev-Regel (Vorlage:
+`packaging/linux/99-yfremote-uinput.rules`).
+
+Der `arm64`-Build ist bislang nicht auf echter Hardware verifiziert; Probleme
+bitte als [Issue](https://github.com/YannikFroehlich/YFRemote.Server/issues)
+melden.
 
 ---
 

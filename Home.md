@@ -3,7 +3,8 @@
 YFRemote verwandelt ein Smartphone, Tablet oder einen zweiten Computer in eine
 Fernbedienung für einen Windows-PC. Die Anwendung läuft unauffällig im Infobereich
 der Taskleiste und stellt die Bedienoberfläche im lokalen Netzwerk über den Browser
-bereit.
+bereit. Seit Kurzem gibt es außerdem einen Linux-Server im Beta-Kanal (siehe
+[Installation](Installation)).
 
 ## Seiten
 
