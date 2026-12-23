@@ -4,8 +4,8 @@ dort über einen weiteren Pull Request nach `main`. Vor dem Merge nach `main`
 außerdem einen Eintrag unter `[Unreleased]` in
 [`CHANGELOG.md`](https://github.com/YannikFroehlich/YFRemote.Server/blob/main/CHANGELOG.md)
 ergänzen — der Release-Workflow übernimmt diesen Abschnitt unverändert in die
-GitHub-Release-Notes. Nach dem Release `[Unreleased]` zu `## [X.Y.Z] - Datum`
-umbenennen und darüber einen neuen, leeren `[Unreleased]`-Abschnitt anlegen.
+GitHub-Release-Notes. Nach dem Release benennt ein automatischer Pull Request nach
+`develop` den Abschnitt in `## [X.Y.Z] - Datum` um und legt einen neuen, leeren an.
 
 Ein Merge nach `main` löst automatisch ein Release aus: der Workflow
 `Auto Tag YFRemote` ermittelt aus den Commit-Messages (Conventional Commits,
@@ -13,8 +13,8 @@ z. B. `fix:`, `feat:`, `feat!:`) die nächste sinnvolle Version und stößt dar�
 direkt den Release-Workflow an. Es ist also kein manuelles Taggen mehr nötig.
 
 Der Release-Workflow testet und baut den Client aus `client/`, integriert ihn in
-den Server und veröffentlicht EXE, MSI, portable ZIP-Datei sowie Velopack-Voll-
-und Delta-Pakete für Windows — sowie AppImages und Velopack-Pakete für Linux
+den Server und veröffentlicht EXE, MSI sowie Velopack-Voll- und Delta-Pakete für
+Windows, die signierte Android-APK sowie AppImages und Velopack-Pakete für Linux
 (`x86_64`/`arm64`, Beta-Kanal, siehe unten). Client und Server stammen dabei
 immer aus demselben Commit. Reine Client-Änderungen brauchen keinen Sonderweg:
 sie lösen wie jede andere Änderung automatisch ein Release aus.
@@ -33,9 +33,9 @@ git push origin v1.0.3
 
 ### Typische Release-Artefakte
 
-- `YFRemote-win-Setup.exe`
-- `YFRemote-win.msi` (Installationsassistent mit wählbarem Zielordner)
-- `YFRemote-win-Portable.zip`
+- `YFRemote-win-Setup-X.Y.Z.exe`
+- `YFRemote-win-X.Y.Z.msi` (Installationsassistent mit wählbarem Zielordner)
+- `YFRemote-Android-vX.Y.Z.apk`
 - `YFRemote-X.Y.Z-full.nupkg`
 - `YFRemote-X.Y.Z-delta.nupkg`, sofern ein vorheriges Release existiert
 - `RELEASES`

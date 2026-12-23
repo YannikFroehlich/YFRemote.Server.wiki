@@ -17,16 +17,20 @@ wird mitgeliefert.
 Alle fertigen Downloads befinden sich im
 [aktuellen GitHub Release](https://github.com/YannikFroehlich/YFRemote.Server/releases/latest).
 
-Es gibt zwei Installer:
+Für Windows gibt es zwei Installer (`X.Y.Z` steht für die Version):
 
-| Datei                                                                                                                          | Verwendung                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| [`YFRemote-win-Setup.exe`](https://github.com/YannikFroehlich/YFRemote.Server/releases/latest/download/YFRemote-win-Setup.exe) | Schnelle Installation für den aktuellen Benutzer ohne Einrichtungsassistenten      |
-| [`YFRemote-win.msi`](https://github.com/YannikFroehlich/YFRemote.Server/releases/latest/download/YFRemote-win.msi)             | Windows-Installationsassistent mit Auswahl von Installationsbereich und Zielordner |
+| Datei                            | Verwendung                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| `YFRemote-win-Setup-X.Y.Z.exe`   | Schnelle Installation für den aktuellen Benutzer ohne Einrichtungsassistenten      |
+| `YFRemote-win-X.Y.Z.msi`         | Windows-Installationsassistent mit Auswahl von Installationsbereich und Zielordner |
 
-Für eine normale Installation reicht `YFRemote-win-Setup.exe`. Wer den
-Installationsort auswählen oder YFRemote systemweit installieren möchte, verwendet
-`YFRemote-win.msi`.
+Für eine normale Installation reicht die Setup-Datei. Wer den Installationsort
+auswählen oder YFRemote systemweit installieren möchte, verwendet die MSI-Datei. Nur
+mit der systemweiten Installation unter `C:\Program Files` lassen sich auch
+Sperrbildschirm und UAC-Abfragen vom Handy bedienen.
+
+Den Installer und die Android-App gibt es auch im
+[YFAppstore](https://apps.yfserver.de).
 
 ### Installieren
 
@@ -57,6 +61,16 @@ YFRemote kann über Windows deinstalliert werden:
 ```text
 Einstellungen > Apps > Installierte Apps > YFRemote > Deinstallieren
 ```
+
+### Android-App
+
+Die App ist freiwillig, der Browser reicht zum Steuern. Sie findet Geräte im Netzwerk
+selbst, weckt PCs per Wake-on-LAN, bringt Widgets mit und lässt das Handy auch selbst
+fernsteuern. Sie braucht Android 8 oder neuer.
+
+- über den [YFAppstore](https://apps.yfserver.de), dann kommen Updates automatisch, oder
+- als `YFRemote-Android-vX.Y.Z.apk` aus dem
+  [aktuellen GitHub Release](https://github.com/YannikFroehlich/YFRemote.Server/releases/latest)
 
 ### Linux (Beta)
 

@@ -2,6 +2,7 @@ YFRemote liegt vollständig im Repository
 [`YFRemote.Server`](https://github.com/YannikFroehlich/YFRemote.Server):
 
 - `client/`: Angular-Oberfläche
+- `android/`: Android-App (Kotlin, Ktor)
 - Repository-Wurzel: .NET-Server, Tray-App, Installer und Updates
 
 Alle folgenden Befehle gehen von der Repository-Wurzel aus.
@@ -91,6 +92,9 @@ GET http://localhost:5050/health
 GET http://localhost:5050/ca.crt   (nur wenn Https:Enabled=true)
 ws://localhost:5050/ws
 ```
+
+Alle Endpunkte mit Rechten, Grenzen und Statuscodes stehen in
+[`docs/ARCHITECTURE.md`](https://github.com/YannikFroehlich/YFRemote.Server/blob/main/docs/ARCHITECTURE.md#endpoints).
 
 Beispielaktionen:
 
